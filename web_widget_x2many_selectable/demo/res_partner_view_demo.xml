@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="demo_view_partner_form_selectable" model="ir.ui.view">
+        <field name="name">res.partner.form.x2many.selectable.demo</field>
+        <field name="model">res.partner</field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='child_ids']" position="replace">
+                <field
+                    name="child_ids"
+                    mode="list"
+                    widget="x2many_selectable"
+                    context="{'default_parent_id': id, 'default_type': 'contact'}"
+                >
+                    <list editable="bottom">
+                        <field name="name" />
+                        <field name="function" />
+                        <field name="email" />
+                        <field name="phone" />
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+    <record id="demo_action_partner_selectable" model="ir.actions.act_window">
+        <field name="name">Companies with selectable contacts (demo)</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_company', '=', True)]</field>
+        <field name="context">{'default_is_company': True}</field>
+    </record>
+    <record id="demo_action_partner_selectable_form" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="demo_action_partner_selectable" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="demo_view_partner_form_selectable" />
+        <field name="sequence" eval="20" />
+    </record>
+    <menuitem
+        id="demo_menu_partner_selectable"
+        name="Selectable contacts (demo)"
+        parent="base.menu_custom"
+        action="demo_action_partner_selectable"
+    />
+</odoo>

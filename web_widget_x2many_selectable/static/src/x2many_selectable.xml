@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t
+        t-name="web_widget_x2many_selectable.X2ManySelectable"
+        t-inherit="web.X2ManyField"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//div[hasclass('o_x2m_control_panel')]" position="after">
+            <div
+                t-if="selectedRecords.length"
+                class="o_x2many_selectable_actions d-flex align-items-center gap-2 mb-2"
+            >
+                <ActionMenus
+                    items="actionMenuItems"
+                    resModel="list.resModel"
+                    context="props.context"
+                    getActiveIds.bind="getActiveIds"
+                    shouldExecuteAction.bind="shouldExecuteAction"
+                    onActionExecuted.bind="onActionExecuted"
+                />
+                <span class="o_x2many_selectable_count text-muted">
+                    <t t-esc="selectedRecords.length" />
+                    selected
+                </span>
+                <button
+                    type="button"
+                    class="btn btn-link o_x2many_selectable_unselect"
+                    t-on-click.stop.prevent="unselectAll"
+                >Unselect all</button>
+            </div>
+        </xpath>
+    </t>
+</templates>

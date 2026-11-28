@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="demo_partner_company" model="res.partner">
+        <field name="name">Metalúrgica Santa Rita</field>
+        <field name="is_company" eval="True" />
+        <field name="email">contato@metalurgicasantarita.example.com</field>
+    </record>
+    <record id="demo_partner_contact_1" model="res.partner">
+        <field name="name">Rafael Monteiro de Andrade</field>
+        <field name="function">Gerente de Compras</field>
+        <field name="email">rafael.andrade@metalurgicasantarita.example.com</field>
+        <field name="parent_id" ref="demo_partner_company" />
+        <field name="type">contact</field>
+    </record>
+    <record id="demo_partner_contact_2" model="res.partner">
+        <field name="name">Camila Ferreira Lopes</field>
+        <field name="function">Analista Financeiro</field>
+        <field name="email">camila.lopes@metalurgicasantarita.example.com</field>
+        <field name="parent_id" ref="demo_partner_company" />
+        <field name="type">contact</field>
+    </record>
+    <record id="demo_partner_contact_3" model="res.partner">
+        <field name="name">Gustavo Henrique Barbosa</field>
+        <field name="function">Coordenador de Logística</field>
+        <field name="email">gustavo.barbosa@metalurgicasantarita.example.com</field>
+        <field name="parent_id" ref="demo_partner_company" />
+        <field name="type">contact</field>
+    </record>
+    <record id="demo_partner_contact_4" model="res.partner">
+        <field name="name">Patrícia Nogueira Dias</field>
+        <field name="function">Assistente Administrativo</field>
+        <field name="email">patricia.dias@metalurgicasantarita.example.com</field>
+        <field name="parent_id" ref="demo_partner_company" />
+        <field name="type">contact</field>
+    </record>
+</odoo>
